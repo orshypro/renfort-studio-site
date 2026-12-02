@@ -22,14 +22,18 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site
-          if [ -f index.html.gz ]; then
+          if [ -f index.html.gz.b64 ]; then
+            base64 -d index.html.gz.b64 > index.html.gz
+            gzip -dc index.html.gz > _site/index.html
+          elif [ -f index.html.gz ]; then
             gzip -dc index.html.gz > _site/index.html
           elif [ -f index.html ]; then
             cp index.html _site/index.html
           else
-            echo "No index.html or index.html.gz found" >&2
+            echo "No site source found" >&2
             exit 1
           fi
+          test -s _site/index.html
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
