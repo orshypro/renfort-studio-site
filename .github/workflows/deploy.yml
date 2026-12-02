@@ -1,4 +1,4 @@
-name: Deploy static site to GitHub Pages
+name: Build and publish static site
 
 on:
   push:
@@ -6,48 +6,36 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: publish-renfort-studio-site
   cancel-in-progress: true
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare site
+      - name: Rebuild and verify original site
         run: |
           mkdir -p _site
-          if [ -f index.html.gz.b64 ]; then
-            base64 -d index.html.gz.b64 > index.html.gz
-            gzip -dc index.html.gz > _site/index.html
-          elif [ -f index.html.gz ]; then
-            gzip -dc index.html.gz > _site/index.html
-          elif [ -f index.html ]; then
-            cp index.html _site/index.html
-          else
-            echo "No site source found" >&2
-            exit 1
-          fi
+          base64 -d index.html.gz.b64 > index.html.gz
+          gzip -dc index.html.gz > _site/index.html
           test -s _site/index.html
           echo "b9842fd4c00782ad7640a2528044a5eb88a632e6b9f47966bcc1b9796149cfba  _site/index.html" | sha256sum -c -
           touch _site/.nojekyll
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish gh-pages branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/renfort-publish
+          cp -a _site/. /tmp/renfort-publish/
+          cd /tmp/renfort-publish
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Publish website"
+          AUTH="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push --force "https://github.com/$GITHUB_REPOSITORY.git" gh-pages
