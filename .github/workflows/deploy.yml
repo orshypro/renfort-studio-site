@@ -23,7 +23,7 @@ jobs:
           cp index.html _site/index.html
           test -s _site/index.html
           grep -q "<title>Renfort Studio" _site/index.html
-          grep -q "CRÉATION DE SITES WEB" _site/index.html
+          grep -q "VOTRE SAVOIR-FAIRE MÉRITE UN SITE À SA HAUTEUR" _site/index.html
           touch _site/.nojekyll
       - name: Publish gh-pages branch
         env:
