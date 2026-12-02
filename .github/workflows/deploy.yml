@@ -21,8 +21,12 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          if [ -d prototypes ]; then cp -a prototypes _site/prototypes; fi
           test -s _site/index.html
           grep -q "<title>Renfort Studio" _site/index.html
+          test -s _site/prototypes/a-premium.html
+          test -s _site/prototypes/b-conversion.html
+          test -s _site/prototypes/c-portfolio.html
           grep -q "CRÉATION DE SITES WEB" _site/index.html
           touch _site/.nojekyll
       - name: Publish gh-pages branch
