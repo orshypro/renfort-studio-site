@@ -17,13 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Rebuild and verify original site
+      - name: Prepare and verify website
         run: |
           mkdir -p _site
-          base64 -d index.html.gz.b64 > index.html.gz
-          gzip -dc index.html.gz > _site/index.html
+          cp index.html _site/index.html
           test -s _site/index.html
-          echo "b9842fd4c00782ad7640a2528044a5eb88a632e6b9f47966bcc1b9796149cfba  _site/index.html" | sha256sum -c -
+          grep -q "<title>Renfort Studio" _site/index.html
+          grep -q "CRÉATION DE SITES WEB" _site/index.html
           touch _site/.nojekyll
       - name: Publish gh-pages branch
         env:
