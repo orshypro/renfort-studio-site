@@ -42,6 +42,7 @@ for (const item of pages) {
     for (let i = 0; i < count; i++) {
       const img = images.nth(i);
       await expect(img).toHaveAttribute('alt', /.+/);
+      await img.scrollIntoViewIfNeeded();
       await expect.poll(async () => img.evaluate(node => node.complete && node.naturalWidth > 0), {
         timeout: 15000
       }).toBe(true);
