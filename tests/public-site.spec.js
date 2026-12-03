@@ -53,7 +53,7 @@ for (const item of pages) {
 
 for (const width of [320, 375, 768, 1280]) {
   for (const item of pages) {
-    test(`responsive ${width}px — ${item.path} sans débordement horizontal`, async ({ page }) => {
+    test(`responsive ${width}px — ${item.path} sans débordement horizontal`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(item.path);
       await page.evaluate(() => document.fonts.ready);
@@ -65,6 +65,7 @@ for (const width of [320, 375, 768, 1280]) {
         dimensions.content,
         `Débordement horizontal sur ${item.path} à ${width}px : ${JSON.stringify(dimensions)}`
       ).toBeLessThanOrEqual(dimensions.viewport + 1);
+      await page.screenshot({ path: testInfo.outputPath("full-page.png"), fullPage: true });
     });
   }
 }
