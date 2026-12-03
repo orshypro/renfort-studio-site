@@ -1,0 +1,38 @@
+name: Static build validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renfort-studio-build-check
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build production files
+        env:
+          CF_PAGES_COMMIT_SHA: ${{ github.sha }}
+        run: npm run build
+      - name: Verify published file structure and version marker
+        run: |
+          test -s dist/index.html
+          test -s dist/demo-menuiserie/index.html
+          test -s dist/demo-peinture/index.html
+          test -s dist/demo-charpente/index.html
+          grep -Fq 'content="${GITHUB_SHA}"' dist/index.html
+          ! grep -Fq 'https://orshypro.github.io/renfort-studio-site/' dist/index.html
