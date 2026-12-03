@@ -8,7 +8,7 @@ Le dépôt contient un script reproductible de production :
 - Commande de build : `npm run build`
 - Répertoire publié : `dist`
 - Branche de production : `main`
-- URL de production attendue : `https://renfort-studio.pages.dev/`
+- URL de production attendue : `https://renfort-teams-studio.pages.dev/`
 - Marqueur de version injecté dans chaque page : `CF_PAGES_COMMIT_SHA` → `<meta name="build-sha">`
 
 Le script copie la page principale et les trois démonstrations, met à jour l'URL canonique vers le domaine de production et inscrit le SHA exact du commit publié.
@@ -23,7 +23,7 @@ Cloudflare doit être connecté une seule fois au compte GitHub propriétaire du
 4. Autoriser l'application **Cloudflare Workers and Pages** sur GitHub, avec accès limité au dépôt `orshypro/renfort-studio-site`.
 5. Sélectionner le dépôt `orshypro/renfort-studio-site`.
 6. Paramètres de déploiement :
-   - Project name : `renfort-studio`
+   - Project name : `renfort-teams-studio`
    - Production branch : `main`
    - Framework preset : `None`
    - Root directory : laisser vide (racine du dépôt)
