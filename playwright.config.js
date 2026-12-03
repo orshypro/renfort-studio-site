@@ -9,6 +9,7 @@ module.exports = defineConfig({
   use: {
     baseURL: process.env.PUBLIC_BASE_URL || 'https://orshypro.github.io/renfort-studio-site/',
     browserName: 'chromium',
+    channel: 'chrome',
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'
