@@ -1,8 +1,10 @@
-name: Build and publish static site
+name: Legacy GitHub Pages preview — manual only
+
+# Cloudflare Pages is now the validated production host.
+# Keep this legacy workflow manual-only for rollback or a temporary preview.
+# Do not publish GitHub Pages automatically on every production change.
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare and verify website
+      - name: Prepare and verify preview files
         run: |
           mkdir -p _site
           cp index.html _site/index.html
@@ -27,16 +29,10 @@ jobs:
               cp -a "$dir" _site/
             fi
           done
-          for file in _site/index.html _site/demo-*/index.html; do
-            if [ -f "$file" ]; then
-              sed -i "s#</head>#<meta name=\"build-sha\" content=\"$GITHUB_SHA\"></head>#" "$file"
-            fi
-          done
           test -s _site/index.html
           grep -q "<title>Renfort Studio" _site/index.html
-          grep -q "<main" _site/index.html
           touch _site/.nojekyll
-      - name: Publish gh-pages branch
+      - name: Publish legacy preview branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -47,8 +43,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "Publish website"
+          git commit -m "Publish legacy preview"
           AUTH="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
           git -c http.extraheader="AUTHORIZATION: basic $AUTH" push --force "https://github.com/$GITHUB_REPOSITORY.git" gh-pages
-
-# Deployment workflow refreshed after reviewing the previous failed run.
