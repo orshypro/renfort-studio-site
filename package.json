@@ -2,6 +2,7 @@
   "name": "renfort-studio-public-qa",
   "private": true,
   "scripts": {
+    "build": "node scripts/build-static.mjs",
     "test:public:qa": "playwright test"
   },
   "devDependencies": {
