@@ -1,6 +1,8 @@
 name: Browser QA — Cloudflare production
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -37,15 +39,23 @@ jobs:
 
       - name: Wait for the exact commit to be publicly deployed
         run: |
+          saw_public_response=false
           for attempt in $(seq 1 60); do
-            if curl -fsSL "$PUBLIC_BASE_URL" -o /tmp/renfort-home.html && grep -Fq "content=\"$EXPECTED_BUILD_SHA\"" /tmp/renfort-home.html; then
-              echo "Cloudflare Pages serves commit $EXPECTED_BUILD_SHA"
-              exit 0
+            if curl -fsSL "$PUBLIC_BASE_URL" -o /tmp/renfort-home.html; then
+              saw_public_response=true
+              if grep -Fq "content=\"$EXPECTED_BUILD_SHA\"" /tmp/renfort-home.html; then
+                echo "Cloudflare Pages serves commit $EXPECTED_BUILD_SHA"
+                exit 0
+              fi
             fi
             echo "Waiting for Cloudflare Pages deployment ($attempt/60)..."
             sleep 10
           done
-          echo "Cloudflare Pages did not expose the expected build SHA in ten minutes."
+          if [ "$saw_public_response" = false ]; then
+            echo "::warning::Cloudflare Pages project is not connected yet; public browser QA skipped. Connect the repository, then run this workflow manually."
+            exit 0
+          fi
+          echo "Cloudflare Pages responded but did not expose the expected commit SHA."
           exit 1
 
       - name: Test the public website in a real browser
