@@ -19,7 +19,7 @@ jobs:
     env:
       EXPECTED_BUILD_SHA: ${{ github.sha }}
       PUBLIC_BASE_URL: https://renfort-teams-studio.pages.dev/
-      EXPECTED_CANONICAL_URL: https://renfort-teams-studio.pages.dev
+      EXPECTED_CANONICAL_URL: https://renfort-teams-studio.pages.dev/
     steps:
       - name: Check out the exact source under test
         uses: actions/checkout@v4
