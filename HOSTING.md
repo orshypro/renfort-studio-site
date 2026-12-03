@@ -31,15 +31,14 @@ Cloudflare doit être connecté une seule fois au compte GitHub propriétaire du
    - Build output directory : `dist`
 7. Lancer **Save and Deploy**.
 
-Si le nom `renfort-studio` est déjà pris, choisir un nom unique puis définir la variable de build `RENFORT_PUBLIC_URL` avec l'URL exacte `https://NOM-CHOISI.pages.dev` dans **Settings → Variables and Secrets**. Ne pas acheter de domaine pour ce premier déploiement.
+Si le nom `renfort-teams-studio` est déjà pris, choisir un nom unique puis définir la variable de build `RENFORT_PUBLIC_URL` avec l'URL exacte `https://NOM-CHOISI.pages.dev` dans **Settings → Variables and Secrets**. Ne pas acheter de domaine pour ce premier déploiement.
 
 ## Après la première publication
 
 1. Vérifier que la page principale et les trois URL `/demo-*/` répondent en HTTPS.
-2. Lancer le workflow GitHub **Browser QA — Cloudflare production** depuis l'onglet Actions. Il attend que la page publique expose le SHA du commit exact avant d'ouvrir Chrome.
-3. Vérifier le rapport, les captures pleine page et les traces. Une recette en échec bloque la promotion.
-4. Après validation, changer le workflow Browser QA en déclenchement automatique sur chaque push `main`.
-5. Garder GitHub Pages uniquement comme prévisualisation technique temporaire, non indexée, jusqu'à validation complète de Cloudflare. Puis désactiver son déploiement de production.
+2. Le workflow GitHub **Browser QA — Cloudflare production** se déclenche automatiquement à chaque push sur `main`. Il attend que Cloudflare serve le SHA exact du commit avant d'ouvrir Chrome.
+3. Vérifier le résultat du workflow, le rapport, les captures pleine page et les traces. Une recette en échec bloque la promotion.
+4. Garder GitHub Pages uniquement comme prévisualisation technique temporaire, non indexée, jusqu'à validation complète de Cloudflare. Puis désactiver son déploiement de production.
 
 ## Livraison des sites clients
 
