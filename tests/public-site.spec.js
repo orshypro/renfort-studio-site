@@ -1,5 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
+const BASE_URL = process.env.PUBLIC_BASE_URL || 'https://orshypro.github.io/renfort-studio-site/';
+const publicUrl = (path) => new URL(path.replace(/^\\/+/, ''), BASE_URL.endsWith('/') ? BASE_URL : BASE_URL + '/').toString();
+
 const pages = [
   { path: '/', title: /Renfort Studio/, heading: /VOTRE SAVOIR-FAIRE MÉRITE UN SITE/i },
   { path: '/demo-menuiserie/', title: /Atelier Noyer/, heading: /Le bois juste|Le geste précis/i },
@@ -8,16 +11,16 @@ const pages = [
 ];
 
 test('la page principale publique répond et expose les trois démonstrations', async ({ page, request }) => {
-  const response = await request.get('/');
+  const response = await request.get(publicUrl('/'));
   expect(response.status()).toBe(200);
-  await page.goto('/');
+  await page.goto(publicUrl('/'));
   await expect(page).toHaveTitle(/Renfort Studio/);
   await expect(page.locator('h1')).toContainText(/VOTRE SAVOIR-FAIRE MÉRITE UN SITE/i);
 
   for (const path of ['/demo-menuiserie/', '/demo-peinture/', '/demo-charpente/']) {
-    const link = page.locator(`a[href="${path}"]`);
+    const link = page.locator(`a[href*="${path.slice(1)}"]`);
     await expect(link).toHaveCount(1);
-    const target = await request.get(path);
+    const target = await request.get(publicUrl(path));
     expect(target.status(), `La démonstration ${path} doit répondre`).toBe(200);
   }
 
@@ -27,9 +30,9 @@ test('la page principale publique répond et expose les trois démonstrations', 
 
 for (const item of pages) {
   test(`page publique ${item.path} : contenu, images et navigation`, async ({ page, request }) => {
-    const response = await request.get(item.path);
+    const response = await request.get(publicUrl(item.path));
     expect(response.status()).toBe(200);
-    await page.goto(item.path);
+    await page.goto(publicUrl(item.path));
     await expect(page.locator('h1').first()).toBeVisible();
     await expect(page.locator('h1').first()).toContainText(item.heading);
     await expect(page).toHaveTitle(item.title);
