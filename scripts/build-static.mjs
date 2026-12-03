@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const output = join(root, 'dist');
-const publicBase = (process.env.RENFORT_PUBLIC_URL || 'https://renfort-studio.pages.dev').replace(/\/+$/, '') + '/';
+const publicBase = (process.env.RENFORT_PUBLIC_URL || 'https://renfort-teams-studio.pages.dev').replace(/\/+$/, '') + '/';
 const buildSha = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || 'local-build';
 
 const pages = [
