@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Prepare and verify website
@@ -25,6 +25,11 @@ jobs:
             if [ -d "$dir" ]; then
               test -s "$dir/index.html"
               cp -a "$dir" _site/
+            fi
+          done
+          for file in _site/index.html _site/demo-*/index.html; do
+            if [ -f "$file" ]; then
+              sed -i "s#</head>#<meta name=\"build-sha\" content=\"$GITHUB_SHA\"></head>#" "$file"
             fi
           done
           test -s _site/index.html
