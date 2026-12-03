@@ -32,10 +32,9 @@ function stampHtml(directory) {
     if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
     let html = readFileSync(file, 'utf8');
     html = html.replaceAll('https://orshypro.github.io/renfort-studio-site/', publicBase);
-    html = html.replaceAll('/renfort-studio-site/', '/');
     if (!/<meta name="build-sha"/i.test(html)) {
-      if (!/<head(?:\\s[^>]*)?>/i.test(html)) throw new Error(`Missing head element: ${file}`);
-      html = html.replace(/<head((?:\\s[^>]*)?)>/i, `<head$1>\\n<meta name="build-sha" content="${buildSha}">`);
+      if (!/<head(?:\s[^>]*)?>/i.test(html)) throw new Error(`Missing head element: ${file}`);
+      html = html.replace(/<head((?:\s[^>]*)?)>/i, `<head$1>\n<meta name="build-sha" content="${buildSha}">`);
     }
     writeFileSync(file, html);
   }
