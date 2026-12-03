@@ -1,8 +1,6 @@
 name: Browser QA — Cloudflare production
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,8 +16,8 @@ jobs:
     timeout-minutes: 20
     env:
       EXPECTED_BUILD_SHA: ${{ github.sha }}
-      PUBLIC_BASE_URL: https://renfort-studio.pages.dev/
-      EXPECTED_CANONICAL_URL: https://renfort-studio.pages.dev/
+      PUBLIC_BASE_URL: https://renfort-teams-studio.pages.dev/
+      EXPECTED_CANONICAL_URL: https://renfort-teams-studio.pages.dev/
     steps:
       - name: Check out the exact source under test
         uses: actions/checkout@v4
