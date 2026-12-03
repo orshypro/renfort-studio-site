@@ -25,7 +25,7 @@ test('la page principale publique répond et expose les trois démonstrations', 
   }
 
   const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-  expect(canonical).toBe(publicUrl('/'));
+  expect(canonical).toBe(process.env.EXPECTED_CANONICAL_URL || publicUrl('/'));
 });
 
 for (const item of pages) {
