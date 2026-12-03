@@ -2,9 +2,9 @@ name: Public browser QA
 
 on:
   workflow_run:
-    workflows: ["Build and publish static site"]
+    workflows: ["pages build and deployment"]
     types: [completed]
-    branches: [main]
+    branches: [gh-pages]
   workflow_dispatch:
 
 permissions:
