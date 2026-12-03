@@ -1,0 +1,63 @@
+name: Browser QA — exact public build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renfort-studio-browser-qa-exact
+  cancel-in-progress: true
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-24.04
+    env:
+      EXPECTED_BUILD_SHA: ${{ github.sha }}
+      PUBLIC_BASE_URL: https://orshypro.github.io/renfort-studio-site/
+    steps:
+      - name: Check out the exact source under test
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium and its system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Wait for the exact commit to be publicly deployed
+        run: |
+          for attempt in $(seq 1 24); do
+            if curl -fsSL "$PUBLIC_BASE_URL" -o /tmp/renfort-home.html && grep -Fq "content=\"$EXPECTED_BUILD_SHA\"" /tmp/renfort-home.html; then
+              echo "Public site serves commit $EXPECTED_BUILD_SHA"
+              exit 0
+            fi
+            echo "Waiting for GitHub Pages deployment ($attempt/24)..."
+            sleep 10
+          done
+          echo "The public site did not expose the expected build SHA in four minutes."
+          exit 1
+
+      - name: Test the public website in a real browser
+        run: npm run test:public:qa
+
+      - name: Save browser report, screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renfort-studio-public-browser-qa
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
