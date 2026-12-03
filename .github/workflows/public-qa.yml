@@ -1,0 +1,51 @@
+name: Public browser QA
+
+on:
+  workflow_run:
+    workflows: ["Build and publish static site"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renfort-studio-public-qa
+  cancel-in-progress: true
+
+jobs:
+  public-browser-tests:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact deployed source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Test the public website in a real browser
+        run: npm run test:public:qa
+
+      - name: Save browser report and failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renfort-studio-public-qa
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
