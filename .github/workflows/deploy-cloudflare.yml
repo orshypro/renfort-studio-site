@@ -63,7 +63,7 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          google-chrome --version
 
       - name: Run public browser QA after deployment
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
