@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const BASE_URL = process.env.PUBLIC_BASE_URL || 'https://orshypro.github.io/renfort-studio-site/';
-const publicUrl = (path) => new URL(path.replace(/^\\/+/, ''), BASE_URL.endsWith('/') ? BASE_URL : BASE_URL + '/').toString();
+const publicUrl = (path) => new URL(path.replace(/^\/+/, ''), BASE_URL.endsWith('/') ? BASE_URL : BASE_URL + '/').toString();
 
 const pages = [
   { path: '/', title: /Renfort Studio/, heading: /VOTRE SAVOIR-FAIRE MÉRITE UN SITE/i },
