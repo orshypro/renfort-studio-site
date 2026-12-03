@@ -25,7 +25,7 @@ test('la page principale publique répond et expose les trois démonstrations', 
   }
 
   const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-  expect(canonical).toBe('https://orshypro.github.io/renfort-studio-site/');
+  expect(canonical).toBe(publicUrl('/'));
 });
 
 for (const item of pages) {
