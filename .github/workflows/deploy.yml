@@ -21,6 +21,12 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          for dir in demo-*; do
+            if [ -d "$dir" ]; then
+              test -s "$dir/index.html"
+              cp -a "$dir" _site/
+            fi
+          done
           test -s _site/index.html
           grep -q "<title>Renfort Studio" _site/index.html
           grep -q "<main" _site/index.html
