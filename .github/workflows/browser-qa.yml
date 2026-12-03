@@ -32,8 +32,8 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Install Chromium and its system dependencies
-        run: npx playwright install --with-deps chromium
+      - name: Verify installed Chrome
+        run: google-chrome --version
 
       - name: Wait for the exact commit to be publicly deployed
         run: |
