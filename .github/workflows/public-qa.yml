@@ -1,10 +1,8 @@
 name: Public browser QA
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
-    branches: [gh-pages]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,13 +14,15 @@ concurrency:
 
 jobs:
   public-browser-tests:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
+    env:
+      EXPECTED_BUILD_SHA: ${{ github.sha }}
+      PUBLIC_BASE_URL: https://orshypro.github.io/renfort-studio-site/
     steps:
-      - name: Check out the exact deployed source
+      - name: Check out the exact source under test
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -35,10 +35,23 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Wait for the exact commit to be publicly deployed
+        run: |
+          for attempt in $(seq 1 24); do
+            if curl -fsSL "$PUBLIC_BASE_URL" -o /tmp/renfort-home.html && grep -Fq "content=\"$EXPECTED_BUILD_SHA\"" /tmp/renfort-home.html; then
+              echo "Public site serves commit $EXPECTED_BUILD_SHA"
+              exit 0
+            fi
+            echo "Waiting for GitHub Pages deployment ($attempt/24)..."
+            sleep 10
+          done
+          echo "The public site did not expose the expected build SHA in four minutes."
+          exit 1
+
       - name: Test the public website in a real browser
         run: npm run test:public:qa
 
-      - name: Save browser report and failure screenshots
+      - name: Save browser report, screenshots and traces
         if: always()
         uses: actions/upload-artifact@v4
         with:
