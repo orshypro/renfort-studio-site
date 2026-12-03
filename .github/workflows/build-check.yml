@@ -34,5 +34,5 @@ jobs:
           test -s dist/demo-menuiserie/index.html
           test -s dist/demo-peinture/index.html
           test -s dist/demo-charpente/index.html
-          grep -Fq "content=\"$CF_PAGES_COMMIT_SHA\"" dist/index.html
+          grep -Fq "content=\"$GITHUB_SHA\"" dist/index.html
           ! grep -Fq 'https://orshypro.github.io/renfort-studio-site/' dist/index.html
