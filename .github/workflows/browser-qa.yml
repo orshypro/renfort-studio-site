@@ -41,9 +41,10 @@ jobs:
         run: |
           saw_public_response=false
           for attempt in $(seq 1 60); do
-            if curl -fsSL "$PUBLIC_BASE_URL" -o /tmp/renfort-home.html; then
+            http_code=$(curl -sS -L --max-time 10 -o /tmp/renfort-home.html -w "%{http_code}" "$PUBLIC_BASE_URL" || true)
+            if [[ "$http_code" =~ ^[0-9]{3}$ && "$http_code" != "000" ]]; then
               saw_public_response=true
-              if grep -Fq "content=\"$EXPECTED_BUILD_SHA\"" /tmp/renfort-home.html; then
+              if [ "$http_code" = "200" ] && grep -Fq "content=\"$EXPECTED_BUILD_SHA\"" /tmp/renfort-home.html; then
                 echo "Cloudflare Pages serves commit $EXPECTED_BUILD_SHA"
                 exit 0
               fi
