@@ -1,6 +1,8 @@
 name: Browser QA — Cloudflare production
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +19,7 @@ jobs:
     env:
       EXPECTED_BUILD_SHA: ${{ github.sha }}
       PUBLIC_BASE_URL: https://renfort-teams-studio.pages.dev/
-      EXPECTED_CANONICAL_URL: https://renfort-teams-studio.pages.dev/
+      EXPECTED_CANONICAL_URL: https://renfort-teams-studio.pages.dev
     steps:
       - name: Check out the exact source under test
         uses: actions/checkout@v4
@@ -51,8 +53,8 @@ jobs:
             sleep 10
           done
           if [ "$saw_public_response" = false ]; then
-            echo "::warning::Cloudflare Pages project is not connected yet; public browser QA skipped. Connect the repository, then run this workflow manually."
-            exit 0
+            echo "Cloudflare Pages did not respond; the deployment must be checked in the Cloudflare dashboard."
+            exit 1
           fi
           echo "Cloudflare Pages responded but did not expose the expected commit SHA."
           exit 1
