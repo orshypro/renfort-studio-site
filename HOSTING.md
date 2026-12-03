@@ -38,7 +38,7 @@ Si le nom `renfort-teams-studio` est déjà pris, choisir un nom unique puis dé
 1. Vérifier que la page principale et les trois URL `/demo-*/` répondent en HTTPS.
 2. Le workflow GitHub **Browser QA — Cloudflare production** se déclenche automatiquement à chaque push sur `main`. Il attend que Cloudflare serve le SHA exact du commit avant d'ouvrir Chrome.
 3. Vérifier le résultat du workflow, le rapport, les captures pleine page et les traces. Une recette en échec bloque la promotion.
-4. Garder GitHub Pages uniquement comme prévisualisation technique temporaire, non indexée, jusqu'à validation complète de Cloudflare. Puis désactiver son déploiement de production.
+4. Cloudflare Pages est l'hébergement de production technique validé après contrôle HTTP, SHA exact et recette Playwright. Le workflow historique GitHub Pages (`.github/workflows/deploy.yml`) a été passé en déclenchement manuel uniquement après cette validation ; la branche et l'ancienne URL peuvent encore exister comme prévisualisation/rollback non indexé, mais ne sont plus mises à jour automatiquement et ne doivent jamais servir de production commerciale.
 
 ## Livraison des sites clients
 
