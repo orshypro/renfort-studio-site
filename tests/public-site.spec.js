@@ -2,9 +2,9 @@ const { test, expect } = require('@playwright/test');
 
 const pages = [
   { path: '/', title: /Renfort Studio/, heading: /VOTRE SAVOIR-FAIRE MÉRITE UN SITE/i },
-  { path: '/demo-menuiserie/', title: /Atelier Noyer/, heading: /menuiserie|aménagement|optimiser l'espace/i },
-  { path: '/demo-peinture/', title: /Atelier Nuance/, heading: /peinture/i },
-  { path: '/demo-charpente/', title: /Atelier Cime/, heading: /charpente/i }
+  { path: '/demo-menuiserie/', title: /Atelier Noyer/, heading: /Le bois juste|Le geste précis/i },
+  { path: '/demo-peinture/', title: /Atelier Nuance/, heading: /La bonne teinte change tout/i },
+  { path: '/demo-charpente/', title: /Atelier Cime/, heading: /Le bois, la toiture et le travail bien fait/i }
 ];
 
 test('la page principale publique répond et expose les trois démonstrations', async ({ page, request }) => {
