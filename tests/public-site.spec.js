@@ -7,7 +7,8 @@ const pages = [
   { path: '/', title: /Renfort Studio/, heading: /VOTRE SAVOIR-FAIRE MÉRITE UN SITE/i },
   { path: '/demo-menuiserie/', title: /Atelier Noyer/, heading: /Le bois juste|Le geste précis/i },
   { path: '/demo-peinture/', title: /Atelier Nuance/, heading: /La bonne teinte change tout/i },
-  { path: '/demo-charpente/', title: /Atelier Cime/, heading: /Le bois, la toiture et le travail bien fait/i }
+  { path: '/demo-charpente/', title: /Atelier Cime/, heading: /Le bois, la toiture et le travail bien fait/i },
+  { path: '/demo-sillage/', title: /Atelier Sillage/, heading: /Faire de l’espace/i }
 ];
 
 test('la page principale publique répond et expose les trois démonstrations', async ({ page, request }) => {
@@ -17,7 +18,7 @@ test('la page principale publique répond et expose les trois démonstrations', 
   await expect(page).toHaveTitle(/Renfort Studio/);
   await expect(page.locator('h1')).toContainText(/VOTRE SAVOIR-FAIRE MÉRITE UN SITE/i);
 
-  for (const path of ['/demo-menuiserie/', '/demo-peinture/', '/demo-charpente/']) {
+  for (const path of ['/demo-menuiserie/', '/demo-peinture/', '/demo-charpente/', '/demo-sillage/']) {
     const link = page.locator(`a[href*="${path.slice(1)}"]`);
     await expect(link).toHaveCount(1);
     const target = await request.get(publicUrl(path));
