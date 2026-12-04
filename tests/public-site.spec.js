@@ -4,10 +4,10 @@ const BASE_URL = process.env.PUBLIC_BASE_URL || 'https://orshypro.github.io/renf
 const publicUrl = (path) => new URL(path.replace(/^\/+/, ''), BASE_URL.endsWith('/') ? BASE_URL : BASE_URL + '/').toString();
 
 const pages = [
-  { path: '/', title: /Renfort Studio/, heading: /VOTRE SAVOIR-FAIRE MÉRITE UN SITE/i },
-  { path: '/demo-menuiserie/', title: /Atelier Noyer/, heading: /Le bois juste|Le geste précis/i },
-  { path: '/demo-peinture/', title: /Atelier Nuance/, heading: /La bonne teinte change tout/i },
-  { path: '/demo-charpente/', title: /Atelier Cime/, heading: /Le bois, la toiture et le travail bien fait/i },
+  { path: '/', title: /Renfort Studio/, heading: /Votre métier mérite une présence/i },
+  { path: '/demo-menuiserie/', title: /Atelier sur mesure/, heading: /Des lignes nettes/i },
+  { path: '/demo-peinture/', title: /Nuance & espace/, heading: /La couleur change/i },
+  { path: '/demo-charpente/', title: /Maison & matière/, heading: /La matière juste/i },
   { path: '/demo-sillage/', title: /Atelier Sillage/, heading: /Faire de l’espace/i }
 ];
 
