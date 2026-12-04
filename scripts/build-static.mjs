@@ -10,7 +10,8 @@ const pages = [
   'index.html',
   'demo-menuiserie',
   'demo-peinture',
-  'demo-charpente'
+  'demo-charpente',
+  'demo-sillage'
 ];
 
 rmSync(output, { recursive: true, force: true });
