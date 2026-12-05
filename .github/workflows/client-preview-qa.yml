@@ -27,7 +27,7 @@ jobs:
     env:
       RENFORT_PUBLIC_URL: http://127.0.0.1:4173/
       PUBLIC_BASE_URL: http://127.0.0.1:4173/
-      EXPECTED_CANONICAL_URL: http://127.0.0.1:4173/
+      EXPECTED_CANONICAL_URL: https://renfort-teams-studio.pages.dev/
     steps:
       - name: Check out client project
         uses: actions/checkout@v4
