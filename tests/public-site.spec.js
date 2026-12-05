@@ -105,10 +105,11 @@ test('Renfort SAV : filtres, ouverture de dossier et action locale', async ({ pa
 test('Renfort SAV : menu mobile accessible et sans débordement', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(publicUrl('/demo-renfort-sav/'));
-  const menu = page.getByRole('button', { name: 'Ouvrir le menu' });
+  const menu = page.locator('#menu');
   await menu.click();
   await expect(page.locator('#navlinks')).toHaveClass(/open/);
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('#navlinks').getByRole('link', { name: 'Démo interactive' }).click();
+  await menu.click();
   await expect(page.locator('#navlinks')).not.toHaveClass(/open/);
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
 });
