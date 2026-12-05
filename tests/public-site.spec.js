@@ -90,11 +90,11 @@ test('les appels à l’action e-mail utilisent une adresse et un sujet', async 
 test('Renfort SAV : filtres, ouverture de dossier et action locale', async ({ page }) => {
   await page.goto(publicUrl('/demo-renfort-sav/'));
   const rows = page.locator('.demorow');
+  const visibleRows = page.locator('.demorow:visible');
   await expect(rows).toHaveCount(4);
   await page.getByRole('button', { name: 'À traiter' }).click();
-  await expect(rows).toHaveCount(2);
-  await expect(rows.nth(0)).toBeVisible();
-  await rows.nth(0).click();
+  await expect(visibleRows).toHaveCount(2);
+  await visibleRows.nth(0).click();
   await expect(page.locator('#drawer')).toBeVisible();
   await expect(page.locator('#drawerTitle')).toContainText('DEMO-');
   await page.getByRole('button', { name: /Marquer comme vérifié/ }).click();
