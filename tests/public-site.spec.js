@@ -11,12 +11,12 @@ const pages = [
   { path: '/demo-sillage/', title: /Atelier Sillage/, heading: /Faire de l’espace/i }
 ];
 
-test('la page principale publique répond et expose les trois démonstrations', async ({ page, request }) => {
+test('la page principale publique répond et expose les quatre démonstrations', async ({ page, request }) => {
   const response = await request.get(publicUrl('/'));
   expect(response.status()).toBe(200);
   await page.goto(publicUrl('/'));
   await expect(page).toHaveTitle(/Renfort Studio/);
-  await expect(page.locator('h1')).toContainText(/VOTRE SAVOIR-FAIRE MÉRITE UN SITE/i);
+  await expect(page.locator('h1')).toContainText(/Votre métier mérite une présence remarquable/i);
 
   for (const path of ['/demo-menuiserie/', '/demo-peinture/', '/demo-charpente/', '/demo-sillage/']) {
     const link = page.locator(`a[href*="${path.slice(1)}"]`);
