@@ -86,3 +86,29 @@ test('les appels à l’action e-mail utilisent une adresse et un sujet', async 
     expect(href).toMatch(/^mailto:[^?]+\?subject=/i);
   }
 });
+
+test('Renfort SAV : filtres, ouverture de dossier et action locale', async ({ page }) => {
+  await page.goto(publicUrl('/demo-renfort-sav/'));
+  const rows = page.locator('.demorow');
+  await expect(rows).toHaveCount(4);
+  await page.getByRole('button', { name: 'À traiter' }).click();
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).toBeVisible();
+  await rows.nth(0).click();
+  await expect(page.locator('#drawer')).toBeVisible();
+  await expect(page.locator('#drawerTitle')).toContainText('DEMO-');
+  await page.getByRole('button', { name: /Marquer comme vérifié/ }).click();
+  await expect(page.locator('#drawerStatus')).toHaveText('Vérifié localement');
+  await expect(page.locator('#markDone')).toBeDisabled();
+});
+
+test('Renfort SAV : menu mobile accessible et sans débordement', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(publicUrl('/demo-renfort-sav/'));
+  const menu = page.getByRole('button', { name: 'Ouvrir le menu' });
+  await menu.click();
+  await expect(page.locator('#navlinks')).toHaveClass(/open/);
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await page.locator('#navlinks').getByRole('link', { name: 'Démo interactive' }).click();
+  await expect(page.locator('#navlinks')).not.toHaveClass(/open/);
+});
