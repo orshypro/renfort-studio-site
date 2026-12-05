@@ -8,17 +8,18 @@ const pages = [
   { path: '/demo-menuiserie/', title: /Atelier sur mesure/, heading: /Des lignes nettes/i },
   { path: '/demo-peinture/', title: /Nuance & espace/, heading: /La couleur change/i },
   { path: '/demo-charpente/', title: /Maison & matière/, heading: /La matière juste/i },
-  { path: '/demo-sillage/', title: /Atelier Sillage/, heading: /Faire de l’espace/i }
+  { path: '/demo-sillage/', title: /Atelier Sillage/, heading: /Faire de l’espace/i },
+  { path: '/demo-renfort-sav/', title: /Renfort SAV — Le suivi client/, heading: /Vos clients attendent/i }
 ];
 
-test('la page principale publique répond et expose les quatre démonstrations', async ({ page, request }) => {
+test('la page principale publique répond et expose les cinq démonstrations', async ({ page, request }) => {
   const response = await request.get(publicUrl('/'));
   expect(response.status()).toBe(200);
   await page.goto(publicUrl('/'));
   await expect(page).toHaveTitle(/Renfort Studio/);
   await expect(page.locator('h1')).toContainText(/Votre métier mérite une présence remarquable/i);
 
-  for (const path of ['/demo-menuiserie/', '/demo-peinture/', '/demo-charpente/', '/demo-sillage/']) {
+  for (const path of ['/demo-menuiserie/', '/demo-peinture/', '/demo-charpente/', '/demo-sillage/', '/demo-renfort-sav/']) {
     const link = page.locator(`a[href*="${path.slice(1)}"]`);
     await expect(link).toHaveCount(1);
     const target = await request.get(publicUrl(path));
