@@ -42,7 +42,7 @@ jobs:
       - name: Install dependencies and browser
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          google-chrome --version
 
       - name: Build all Studio pages including the Renfort SAV client project
         run: npm run build
@@ -62,7 +62,7 @@ jobs:
 
       - name: Run full public-site and Renfort SAV interaction QA
         run: |
-          PLAYWRIGHT_CHANNEL=chromium npx playwright test
+          npx playwright test
 
       - name: Save screenshots, report and traces
         if: always()
