@@ -1,0 +1,76 @@
+name: Client preview QA — Renfort SAV
+
+on:
+  push:
+    branches: [client/renfort-sav]
+    paths:
+      - "index.html"
+      - "demo-renfort-sav/**"
+      - "scripts/build-static.mjs"
+      - "tests/**"
+      - "playwright.config.js"
+      - "package.json"
+      - ".github/workflows/client-preview-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renfort-sav-client-preview
+  cancel-in-progress: true
+
+jobs:
+  preview-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RENFORT_PUBLIC_URL: http://127.0.0.1:4173/
+      PUBLIC_BASE_URL: http://127.0.0.1:4173/
+      EXPECTED_CANONICAL_URL: https://renfort-teams-studio.pages.dev/
+    steps:
+      - name: Check out client project
+        uses: actions/checkout@v4
+        with:
+          ref: client/renfort-sav
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies and browser
+        run: |
+          npm install --no-audit --no-fund
+          google-chrome --version
+
+      - name: Build all Studio pages including the Renfort SAV client project
+        run: npm run build
+
+      - name: Serve the local production build
+        run: |
+          python3 -m http.server 4173 --directory dist > /tmp/renfort-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then
+              echo "Local production build is responding"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/renfort-preview.log
+          exit 1
+
+      - name: Run full public-site and Renfort SAV interaction QA
+        run: |
+          npx playwright test
+
+      - name: Save screenshots, report and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renfort-sav-client-preview-qa
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14

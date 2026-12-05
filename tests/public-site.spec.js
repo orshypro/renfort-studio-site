@@ -8,17 +8,18 @@ const pages = [
   { path: '/demo-menuiserie/', title: /Atelier sur mesure/, heading: /Des lignes nettes/i },
   { path: '/demo-peinture/', title: /Nuance & espace/, heading: /La couleur change/i },
   { path: '/demo-charpente/', title: /Maison & matière/, heading: /La matière juste/i },
-  { path: '/demo-sillage/', title: /Atelier Sillage/, heading: /Faire de l’espace/i }
+  { path: '/demo-sillage/', title: /Atelier Sillage/, heading: /Faire de l’espace/i },
+  { path: '/demo-renfort-sav/', title: /Renfort SAV — Le suivi client/, heading: /Vos clients attendent/i }
 ];
 
-test('la page principale publique répond et expose les quatre démonstrations', async ({ page, request }) => {
+test('la page principale publique répond et expose les cinq démonstrations', async ({ page, request }) => {
   const response = await request.get(publicUrl('/'));
   expect(response.status()).toBe(200);
   await page.goto(publicUrl('/'));
   await expect(page).toHaveTitle(/Renfort Studio/);
   await expect(page.locator('h1')).toContainText(/Votre métier mérite une présence remarquable/i);
 
-  for (const path of ['/demo-menuiserie/', '/demo-peinture/', '/demo-charpente/', '/demo-sillage/']) {
+  for (const path of ['/demo-menuiserie/', '/demo-peinture/', '/demo-charpente/', '/demo-sillage/', '/demo-renfort-sav/']) {
     const link = page.locator(`a[href*="${path.slice(1)}"]`);
     await expect(link).toHaveCount(1);
     const target = await request.get(publicUrl(path));
@@ -84,4 +85,31 @@ test('les appels à l’action e-mail utilisent une adresse et un sujet', async 
     const href = await links.nth(i).getAttribute('href');
     expect(href).toMatch(/^mailto:[^?]+\?subject=/i);
   }
+});
+
+test('Renfort SAV : filtres, ouverture de dossier et action locale', async ({ page }) => {
+  await page.goto(publicUrl('/demo-renfort-sav/'));
+  const rows = page.locator('.demorow');
+  const visibleRows = page.locator('.demorow:visible');
+  await expect(rows).toHaveCount(4);
+  await page.getByRole('button', { name: 'À traiter' }).click();
+  await expect(visibleRows).toHaveCount(2);
+  await visibleRows.nth(0).click();
+  await expect(page.locator('#drawer')).toBeVisible();
+  await expect(page.locator('#drawerTitle')).toContainText('DEMO-');
+  await page.getByRole('button', { name: /Marquer comme vérifié/ }).click();
+  await expect(page.locator('#drawerStatus')).toHaveText('Vérifié localement');
+  await expect(page.locator('#markDone')).toBeDisabled();
+});
+
+test('Renfort SAV : menu mobile accessible et sans débordement', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(publicUrl('/demo-renfort-sav/'));
+  const menu = page.locator('#menu');
+  await menu.click();
+  await expect(page.locator('#navlinks')).toHaveClass(/open/);
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await menu.click();
+  await expect(page.locator('#navlinks')).not.toHaveClass(/open/);
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
 });
