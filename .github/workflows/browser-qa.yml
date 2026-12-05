@@ -3,6 +3,11 @@ name: Browser QA — Cloudflare production
 on:
   push:
     branches: [main]
+    # Documentation-only commits do not change the deployed site; avoid waiting for a SHA Cloudflare will not publish.
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.github/**'
   workflow_dispatch:
 
 permissions:
