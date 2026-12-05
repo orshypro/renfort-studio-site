@@ -11,7 +11,8 @@ const pages = [
   'demo-menuiserie',
   'demo-peinture',
   'demo-charpente',
-  'demo-sillage'
+  'demo-sillage',
+  'demo-renfort-sav'
 ];
 
 rmSync(output, { recursive: true, force: true });
