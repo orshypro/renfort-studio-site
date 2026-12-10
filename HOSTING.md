@@ -11,7 +11,14 @@ Le dépôt contient un script reproductible de production :
 - URL de production attendue : `https://renfort-teams-studio.pages.dev/`
 - Marqueur de version injecté dans chaque page : `CF_PAGES_COMMIT_SHA` → `<meta name="build-sha">`
 
-Le script copie la page principale et les quatre démonstrations (`/demo-menuiserie/`, `/demo-peinture/`, `/demo-charpente/` et `/demo-sillage/`), met à jour l'URL canonique vers le domaine de production et inscrit le SHA exact du commit publié.
+Le script copie la page principale et les cinq démonstrations :
+- `/demo-menuiserie/`
+- `/demo-peinture/`
+- `/demo-charpente/`
+- `/demo-sillage/`
+- `/demo-renfort-sav/`
+
+Il met à jour l'URL canonique vers le domaine de production et inscrit le SHA exact du commit publié.
 
 ## Première connexion — action de compte indispensable
 
@@ -35,7 +42,7 @@ Si le nom `renfort-teams-studio` est déjà pris, choisir un nom unique puis dé
 
 ## Après la première publication
 
-1. Vérifier que la page principale et les quatre URL de démonstration listées ci-dessus répondent en HTTPS.
+1. Vérifier que la page principale et les cinq URL de démonstration listées ci-dessus répondent en HTTPS.
 2. Le workflow GitHub **Browser QA — Cloudflare production** se déclenche automatiquement à chaque push sur `main`. Il attend que Cloudflare serve le SHA exact du commit avant d'ouvrir Chrome.
 3. Vérifier le résultat du workflow, le rapport, les captures pleine page et les traces. Une recette en échec bloque la promotion.
 4. Cloudflare Pages est l'hébergement de production technique validé après contrôle HTTP, SHA exact et recette Playwright. Le workflow historique GitHub Pages (`.github/workflows/deploy.yml`) a été passé en déclenchement manuel uniquement après cette validation ; la branche et l'ancienne URL peuvent encore exister comme prévisualisation/rollback non indexé, mais ne sont plus mises à jour automatiquement et ne doivent jamais servir de production commerciale.
