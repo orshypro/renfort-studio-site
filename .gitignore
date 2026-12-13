@@ -1,0 +1,10 @@
+# Private operational records must stay outside the public repository.
+/operations/portfolio-log*.md
+/internal/
+*.private.md
+
+# Local secrets and environment-specific configuration.
+.env
+.env.*
+!.env.example
+*.local
